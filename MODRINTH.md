@@ -76,4 +76,4 @@ Download OMWH from [Modrinth](https://modrinth.com/mod/omwh).
 
 ## License
 
-[CC0 1.0 Universal](https://github.com/ff-tech-xyz/omwh/blob/main/LICENSE)
+[MIT](https://github.com/ff-tech-xyz/omwh/blob/main/LICENSE)

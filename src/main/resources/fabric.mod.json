@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "OMWH",
   "description": "On My Way Home adds server-side /home and /spawn commands that use Minecraft's saved-home and world-spawn destinations and bring mounted groups with you.",
-  "license": "CC0-1.0",
+  "license": "MIT",
   "authors": [
     "PyreHaven"
   ],

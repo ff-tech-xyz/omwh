@@ -10,7 +10,7 @@ omwh/
 ├── BEHAVIOR.md                      # Player and server-owner contract
 ├── CHANGELOG.md                     # Versioned player-facing changes
 ├── CONFIGURATION.md                 # Persisted configuration contract
-├── LICENSE                          # CC0-1.0 legal text
+├── LICENSE                          # MIT License text
 ├── README.md                        # Installation and command overview
 ├── MODRINTH.md                      # Published description with full-size gallery images
 ├── docs/images/                     # Submitted screenshots, resized without color edits

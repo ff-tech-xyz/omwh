@@ -1,4 +1,10 @@
-# OMWH — On My Way Home
+# OMWH (On My Way Home)
+
+Free, open-source mods from PyreHaven, made for fun and released under MIT.
+
+Open source, MIT. · [PyreHaven](https://pyrehaven.xyz) · [Discord](https://discord.gg/tZ6Hx2ETA3) · [Modrinth](https://modrinth.com/mod/omwh)
+
+A PyreHaven project by FF-Tech.
 
 Get home the simple way. OMWH's `/home` takes you back to your Minecraft respawn point: the bed or charged respawn anchor you'd return to after dying, without having to die first. There's no `/sethome` command and no list of warps to manage. Minecraft already knows where home is.
 
@@ -76,4 +82,4 @@ Download OMWH from [Modrinth](https://modrinth.com/mod/omwh).
 
 ## License
 
-[CC0 1.0 Universal](LICENSE)
+[MIT](LICENSE)
