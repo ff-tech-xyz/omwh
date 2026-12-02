@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "license": "${license}",
+  "authors": ["${mod_author}"],
+  "contact": {
+    "homepage": "https://pyrehaven.xyz",
+    "sources": "https://github.com/ff-tech-xyz/omwh",
+    "issues": "https://github.com/ff-tech-xyz/omwh/issues"
+  },
+  "icon": "assets/omwh/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["xyz.pyrehaven.omwh.fabric.OmwhFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_min}",
+    "minecraft": "${fabric_minecraft_range}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}

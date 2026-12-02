@@ -1,0 +1,45 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+// The merged jar needs both loader projects set up first.
+evaluationDependsOn(':fabric')
+evaluationDependsOn(':neoforge')
+
+// Starts a NeoForge dedicated server on any supported Minecraft version with the finished
+// merged jar in its mods folder (exactly what server owners install) and runs OMWH's self-test:
+//   ./gradlew :neoforge-smoke:runServer -PtestNeoForge=26.1.0.19-beta
+// The server stops by itself; check the log for "OMWH SELF-TEST PASSED".
+def testNeoForge = providers.gradleProperty('testNeoForge').getOrElse(neoforge_version)
+def mergedJar = rootProject.tasks.named('mergedJar')
+def gameDir = layout.buildDirectory.dir("run/${testNeoForge}").get().asFile
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+neoForge {
+    enable {
+        version = testNeoForge
+        disableRecompilation = true
+    }
+    runs {
+        server {
+            server()
+            gameDirectory = gameDir
+            programArgument '--nogui'
+            systemProperty 'omwh.selfTest', 'true'
+        }
+    }
+}
+
+tasks.named('runServer') {
+    dependsOn(mergedJar)
+    doFirst {
+        def mods = new File(gameDir, 'mods')
+        project.delete(mods, new File(gameDir, 'config/omwh.json'))
+        mods.mkdirs()
+        project.copy { from(mergedJar.get().archiveFile); into(mods) }
+        new File(gameDir, 'eula.txt').text = 'eula=true\n'
+    }
+}
