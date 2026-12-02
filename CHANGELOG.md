@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.3.0] - 2026-12-02
+
+OMWH 1.3.0 is one JAR that runs on Fabric and NeoForge, on every Minecraft version from 26.1 to 26.3.
+
+### Added
+
+- NeoForge support. The same JAR works on Fabric and NeoForge; each loader only reads its own part.
+- Support for Minecraft 26.1, 26.1.1, 26.1.2 and 26.2, as well as 26.3.
+
+### Under the hood
+
+- The code is split into a shared part that only uses vanilla Minecraft, plus a small Fabric part and a small NeoForge part that pass their server events to it. The build packs both into one JAR, the same way 3rdVive and Who Stopped The Music do.
+- OMWH is still compiled against 26.3. A link checker compares the JAR against every older version's game files and fails the build if OMWH calls something that isn't there.
+- The only thing that didn't exist before 26.3 was the new parent class for beds (added for straw beds). OMWH now recognizes beds by their block state, which every bed has on every version.
+- New server self-tests start a real Fabric and NeoForge server on each supported version with the finished JAR and check that `/home` and `/spawn` are registered.
+
 ## [1.2.1.1] - 2026-11-25
 
 OMWH 1.2.1.1 makes `/spawn` and `/home` safety checks fast again and stops them from failing quietly.
