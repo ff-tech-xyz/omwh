@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -182,9 +181,9 @@ public final class HomeDestination {
             offsets.add(new int[]{0, 1, 0});
             return terrainForDismountOffsets(homeBlock, offsets, standingDimensions);
         }
-        if (!(homeState.getBlock() instanceof AbstractBedBlock)) return List.of();
+        if (!Beds.isBed(homeState)) return List.of();
 
-        Direction facing = homeState.getValue(AbstractBedBlock.FACING);
+        Direction facing = Beds.facing(homeState);
         Direction side = facing.getClockWise();
         Direction preferred = side.isFacingAngle(yaw) ? side.getOpposite() : side;
         List<int[]> surround = bedSurroundOffsets(facing, preferred);
@@ -365,7 +364,7 @@ public final class HomeDestination {
         BlockPos homeBlock = home.homeBlock();
         DestinationSafety.HomeFit exactFit = DestinationSafety.mountedHomeFit(
                 root, respawn.newLevel(), respawn.position(), homeBlock);
-        boolean bed = respawn.newLevel().getBlockState(homeBlock).getBlock() instanceof AbstractBedBlock;
+        boolean bed = Beds.isBed(respawn.newLevel().getBlockState(homeBlock));
         boolean covered = bed && isCoveredBed(respawn.newLevel(), homeBlock);
         MountedChoice choice = chooseMounted(exactFit,
                 mayTryAboveBed(true, bed, home.forcedRespawn(), covered), null);
@@ -460,8 +459,8 @@ public final class HomeDestination {
         @Override
         public List<TerrainRead> resolutionTerrain(SavedHome home) {
             BlockState state = home.savedLevel().getBlockState(home.homeBlock());
-            boolean bunkBed = state.getBlock() instanceof AbstractBedBlock
-                    && home.savedLevel().getBlockState(home.homeBlock().below()).getBlock() instanceof AbstractBedBlock;
+            boolean bunkBed = Beds.isBed(state)
+                    && Beds.isBed(home.savedLevel().getBlockState(home.homeBlock().below()));
             float yaw = home.authority().yaw();
             return vanillaResolutionTerrain(home.homeBlock(), state, bunkBed, yaw,
                     home.player().getDimensions(Pose.STANDING));
@@ -499,7 +498,7 @@ public final class HomeDestination {
 
     private static boolean isCoveredBed(ServerLevel level, BlockPos homeBlock) {
         var homeState = level.getBlockState(homeBlock);
-        BlockPos other = homeBlock.relative(AbstractBedBlock.getConnectedDirection(homeState));
+        BlockPos other = homeBlock.relative(Beds.connectedDirection(homeState));
         return !level.getBlockState(homeBlock.above()).getCollisionShape(level, homeBlock.above()).isEmpty()
                 || !level.getBlockState(other.above()).getCollisionShape(level, other.above()).isEmpty();
     }
