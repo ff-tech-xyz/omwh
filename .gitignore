@@ -38,3 +38,6 @@ npm-debug.log*
 
 # Logs
 *.log
+
+# Loader dev runs
+runs/

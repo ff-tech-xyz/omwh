@@ -1,51 +1,50 @@
 # OMWH architecture
 
-OMWH is a small server-side Fabric mod. Production behavior stays in one Java package so ownership is visible without an extra service or framework layer.
+OMWH is a small server-side mod for Fabric and NeoForge. Production behavior stays in one Java package so ownership is visible without an extra service or framework layer.
 
 ```text
 omwh/
 ├── .github/workflows/ci.yml         # Canonical CI build and regression gate
-├── .gitignore                       # Generated and local-file exclusions
-├── ARCHITECTURE.md                  # Contributor map and ownership notes
-├── BEHAVIOR.md                      # Player and server-owner contract
-├── CHANGELOG.md                     # Versioned player-facing changes
-├── CONFIGURATION.md                 # Persisted configuration contract
-├── LICENSE                          # MIT License text
-├── README.md                        # Installation and command overview
-├── MODRINTH.md                      # Published description with full-size gallery images
+├── ARCHITECTURE.md, BEHAVIOR.md, CHANGELOG.md, CONFIGURATION.md, README.md, MODRINTH.md, LICENSE
 ├── docs/images/                     # Submitted screenshots, resized without color edits
-│   ├── saved-home.jpg               # Bed destination
-│   ├── mounted-home-command.jpg     # Mounted /home command
-│   ├── join-cooldown.jpg            # Join cooldown feedback
-│   └── mounted-arrival.jpg          # Boat and passengers at home
-├── build.gradle                     # Build plus canonical JavaExec regression tasks
-├── gradle.properties                # Project and dependency versions
-├── gradlew                          # Reproducible Unix Gradle launcher
-├── settings.gradle                  # Gradle project identity
-├── gradle/
-│   └── wrapper/
-│       ├── gradle-wrapper.jar
-│       └── gradle-wrapper.properties
-└── src/
-    ├── main/
-    │   ├── java/xyz/pyrehaven/omwh/
-    │   │   ├── Omwh.java
-    │   │   ├── OmwhConfig.java
-    │   │   ├── OmwhCommands.java
-    │   │   ├── Cooldowns.java
-    │   │   ├── HomeDestination.java
-    │   │   ├── SpawnDestination.java
-    │   │   ├── DestinationSafety.java
-    │   │   └── TeleportService.java
-    │   └── resources/
-    │       ├── fabric.mod.json
-    │       └── assets/omwh/icon.png
-    └── test/java/xyz/pyrehaven/omwh/
-        ├── ConfigTest.java
-        ├── CommandsAndCooldownsTest.java
-        ├── DestinationsTest.java
-        └── TeleportServiceTest.java
+├── build.gradle                     # mergedJar (one jar for both loaders) and linkCheck
+├── gradle.properties                # Version, supported Minecraft range, loader versions
+├── settings.gradle                  # Project list
+├── build-logic/                     # Shared Gradle setup for the loader projects
+├── tools/LinkCheck.java             # Proves the jar links against every supported version
+├── common/                          # All OMWH behavior; only sees vanilla Minecraft
+│   └── src/main/
+│       ├── java/xyz/pyrehaven/omwh/
+│       │   ├── Omwh.java            # Start-up and the event methods each loader calls
+│       │   ├── OmwhConfig.java
+│       │   ├── OmwhCommands.java
+│       │   ├── Cooldowns.java
+│       │   ├── HomeDestination.java
+│       │   ├── SpawnDestination.java
+│       │   ├── DestinationSafety.java
+│       │   ├── TeleportService.java
+│       │   ├── Beds.java            # Bed checks that work on every supported version
+│       │   └── SelfTest.java        # Start-up check, only with -Domwh.selfTest=true
+│       └── resources/assets/omwh/icon.png
+├── fabric/                          # Fabric entry point, fabric.mod.json, regression suites
+│   └── src/
+│       ├── main/java/xyz/pyrehaven/omwh/fabric/OmwhFabric.java
+│       └── test/java/xyz/pyrehaven/omwh/
+│           ├── ConfigTest.java
+│           ├── CommandsAndCooldownsTest.java
+│           ├── DestinationsTest.java
+│           └── TeleportServiceTest.java
+├── neoforge/                        # NeoForge entry point and neoforge.mods.toml
+│   └── src/main/java/xyz/pyrehaven/omwh/neoforge/OmwhNeoForge.java
+├── fabric-smoke/                    # Starts a Fabric server on any version with the finished jar
+└── neoforge-smoke/                  # Starts a NeoForge server on any version with the finished jar
 ```
+
+## One jar, two loaders, several versions
+
+Minecraft 26.x isn't obfuscated, so Fabric and NeoForge see the same class names. `mergedJar` packs the Fabric and NeoForge builds into `build/libs/omwh-<version>.jar`. Each loader only reads its own metadata and entry class (`OmwhFabric` or `OmwhNeoForge`), and both just forward server events to `Omwh`.
+
+The jar is compiled against the newest supported version. `./gradlew linkCheck -PmcJars=<folder with 26.1.jar, 26.1.1.jar, ...>` checks it against each older version's official jar and fails if OMWH uses something that doesn't exist there. Anything version-specific goes behind a small helper like `Beds`.
 
 ## Dependency direction
 
@@ -55,12 +54,15 @@ Tests exercise dependency-free policy seams and the production scheduler. A poli
 
 ## Contributor notes
 
-Minecraft 26.3's saved-respawn and End-arrival algorithms are version-coupled boundaries. Recheck the mapped vanilla reads, order, and side effects on a Minecraft update. Work and chunk constants sit beside the production loops they bound, and traversal/state-machine comments record invariants that are not obvious from local syntax.
+Minecraft's saved-respawn and End-arrival algorithms are version-coupled boundaries (written against 26.3). Recheck the mapped vanilla reads, order, and side effects on a Minecraft update. Work and chunk constants sit beside the production loops they bound, and traversal/state-machine comments record invariants that are not obvious from local syntax.
 
 Before submitting a change, run:
 
 ```bash
-./gradlew clean regressionTest build
+./gradlew clean build
+./gradlew linkCheck -PmcJars=<folder with the official client jars>
+./gradlew :fabric-smoke:runServer -PtestMinecraft=26.1 -PtestFabricApi=0.145.1+26.1
+./gradlew :neoforge-smoke:runServer -PtestNeoForge=26.1.0.19-beta
 git diff --check
 ```
 

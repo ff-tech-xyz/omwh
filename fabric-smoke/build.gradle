@@ -1,0 +1,43 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+// The merged jar needs both loader projects set up first.
+evaluationDependsOn(':fabric')
+evaluationDependsOn(':neoforge')
+
+// Starts a Fabric dedicated server on any supported Minecraft version with the finished merged
+// jar in its mods folder (exactly what server owners install) and runs OMWH's self-test:
+//   ./gradlew :fabric-smoke:runServer -PtestMinecraft=26.1 -PtestFabricApi=0.145.1+26.1
+// The server stops by itself; check the log for "OMWH SELF-TEST PASSED".
+def testMinecraft = providers.gradleProperty('testMinecraft').getOrElse(minecraft_version)
+def testFabricApi = providers.gradleProperty('testFabricApi').getOrElse(fabric_version)
+def testLoader = providers.gradleProperty('testLoader').getOrElse(fabric_loader_version)
+def mergedJar = rootProject.tasks.named('mergedJar')
+def gameDir = layout.buildDirectory.dir("run/${testMinecraft}").get().asFile
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+loom.runs.configureEach {
+    runDirectory.set(gameDir)
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${testMinecraft}"
+    implementation "net.fabricmc:fabric-loader:${testLoader}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${testFabricApi}"
+}
+
+tasks.named('runServer') {
+    dependsOn(mergedJar)
+    systemProperty 'omwh.selfTest', 'true'
+    doFirst {
+        def mods = new File(gameDir, 'mods')
+        project.delete(mods, new File(gameDir, 'config/omwh.json'))
+        mods.mkdirs()
+        project.copy { from(mergedJar.get().archiveFile); into(mods) }
+        new File(gameDir, 'eula.txt').text = 'eula=true\n'
+    }
+}

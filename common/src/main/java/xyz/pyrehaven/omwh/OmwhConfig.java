@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -63,10 +62,6 @@ public final class OmwhConfig {
     public String passengerNotificationMessage = "§e{player} teleported you with their vehicle to {destination}.";
     public String homePassengerDestination = "their home";
     public String spawnPassengerDestination = "spawn";
-
-    public static OmwhConfig load() {
-        return load(FabricLoader.getInstance().getConfigDir().resolve("omwh.json"));
-    }
 
     static OmwhConfig load(Path path) {
         if (!Files.exists(path)) {

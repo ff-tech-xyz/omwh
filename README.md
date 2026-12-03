@@ -8,7 +8,7 @@ A PyreHaven project by FF-Tech.
 
 Get home the simple way. OMWH's `/home` takes you back to your Minecraft respawn point: the bed or charged respawn anchor you'd return to after dying, without having to die first. There's no `/sethome` command and no list of warps to manage. Minecraft already knows where home is.
 
-It's a server-side Fabric mod, so players don't need to install anything to join your server.
+It's a server-side mod for Fabric and NeoForge, so players don't need to install anything to join your server.
 
 ## A bed is all you need
 
@@ -61,17 +61,16 @@ See the [configuration guide](CONFIGURATION.md) for every setting and default. T
 
 ## Installation
 
-For **OMWH 1.2.1.1**, you need:
+OMWH 1.3.0 is one JAR that works on **Fabric and NeoForge**, on **Minecraft 26.1 through 26.3** (26.1, 26.1.1, 26.1.2, 26.2 and 26.3). You need:
 
-- Minecraft 26.3
-- Fabric Loader 0.19.5 or newer
-- Fabric API for Minecraft 26.3 (OMWH 1.2.1.1 uses 0.161.0)
 - Java 25 or newer
+- **Fabric:** Fabric Loader 0.19.5 or newer and Fabric API for your Minecraft version
+- **NeoForge:** NeoForge for your Minecraft version (26.1.0.19-beta or newer)
 
 Download OMWH from [Modrinth](https://modrinth.com/mod/omwh).
 
-- **Single-player:** put OMWH and Fabric API in your Fabric client's `mods` folder.
-- **Multiplayer:** put both JARs in the server's `mods` folder.
+- **Single-player:** put the OMWH JAR (plus Fabric API on Fabric) in your client's `mods` folder.
+- **Multiplayer:** put the same JARs in the server's `mods` folder. Players don't need OMWH to join.
 
 ## Links
 
