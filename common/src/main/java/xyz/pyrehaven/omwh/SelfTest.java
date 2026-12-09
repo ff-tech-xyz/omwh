@@ -1,5 +1,7 @@
 package xyz.pyrehaven.omwh;
 
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +15,12 @@ import org.slf4j.LoggerFactory;
 final class SelfTest {
     static final boolean ENABLED = Boolean.getBoolean("omwh.selfTest");
     private static final Logger LOGGER = LoggerFactory.getLogger("omwh");
+    /**
+     * The dispatcher the loader last handed to {@link Omwh#registerCommands}. Commands.getDispatcher()
+     * is gone in Minecraft 26.4, so the self-test checks this one instead. It is the tree the
+     * server builds its commands from, on every version from 26.1 to 26.4.
+     */
+    static volatile CommandDispatcher<CommandSourceStack> dispatcher;
     private static int ticks;
     private static boolean done;
 
@@ -22,7 +30,8 @@ final class SelfTest {
         if (!ENABLED || done || ++ticks < 40) return;
         done = true;
         try {
-            var root = server.getCommands().getDispatcher().getRoot();
+            check(dispatcher != null, "OMWH's commands were handed a dispatcher");
+            var root = dispatcher.getRoot();
             check(root.getChild(config.homeCommand) != null, "/" + config.homeCommand + " is registered");
             check(root.getChild(config.spawnCommand) != null, "/" + config.spawnCommand + " is registered");
             check(server.overworld() != null, "the Overworld is loaded");

@@ -40,6 +40,7 @@ public final class Omwh {
 
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         commands.register(dispatcher);
+        SelfTest.dispatcher = dispatcher;
     }
 
     public void playerJoined(ServerPlayer player) {
