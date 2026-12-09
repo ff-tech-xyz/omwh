@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The same JAR now also runs on Minecraft 26.4, so it covers every version from 26.1 to 26.4.
+- `/home` and `/spawn` are now visible to the server console and command blocks too. Running them there gives vanilla's "A player is required to run this command here" error. Before, they just didn't show up. This is needed because 26.4 no longer lets mods hide commands with their own checks.
 
 ## [1.3.0] - 2026-12-02
 
