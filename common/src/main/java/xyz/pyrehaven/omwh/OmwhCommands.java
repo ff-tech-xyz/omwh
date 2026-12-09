@@ -362,18 +362,22 @@ public final class OmwhCommands {
         return pendingTeleports.add(playerId, pending);
     }
 
+    /*
+     * No custom .requires(...) here: from Minecraft 26.4 the command tree only accepts
+     * PermissionProviderCheck requirements (or brigadier's default) and throws on any other
+     * predicate at server start. The player-only check happens when the command runs instead:
+     * getPlayerOrException() fails with vanilla's "A player is required to run this command here".
+     */
     void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> home = net.minecraft.commands.Commands.literal(config.homeCommand)
-                .requires(source -> source.getEntity() instanceof ServerPlayer)
-                .executes(context -> executeHome(context.getSource().getPlayer(), false));
+                .executes(context -> executeHome(context.getSource().getPlayerOrException(), false));
         LiteralArgumentBuilder<CommandSourceStack> spawn = net.minecraft.commands.Commands.literal(config.spawnCommand)
-                .requires(source -> source.getEntity() instanceof ServerPlayer)
-                .executes(context -> executeSpawn(context.getSource().getPlayer(), false));
+                .executes(context -> executeSpawn(context.getSource().getPlayerOrException(), false));
         if (config.enableForceOverride) {
             home.then(net.minecraft.commands.Commands.literal("force")
-                    .executes(context -> executeHome(context.getSource().getPlayer(), true)));
+                    .executes(context -> executeHome(context.getSource().getPlayerOrException(), true)));
             spawn.then(net.minecraft.commands.Commands.literal("force")
-                    .executes(context -> executeSpawn(context.getSource().getPlayer(), true)));
+                    .executes(context -> executeSpawn(context.getSource().getPlayerOrException(), true)));
         }
         dispatcher.register(home);
         dispatcher.register(spawn);
