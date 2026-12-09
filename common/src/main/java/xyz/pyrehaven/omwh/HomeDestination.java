@@ -167,7 +167,8 @@ public final class HomeDestination {
     static List<TerrainRead> vanillaResolutionTerrain(BlockPos homeBlock, BlockState homeState,
                                                        boolean bunkBed, float yaw,
                                                        EntityDimensions standingDimensions) {
-        // Minecraft 26.3 coupling: this mirrors RespawnAnchorBlock.findStandUpPosition and
+        // Minecraft 26.3 coupling (bytecode rechecked unchanged in 26.4): this mirrors
+        // RespawnAnchorBlock.findStandUpPosition and
         // AbstractBedBlock.findStandUpPosition/Player.findRespawnPositionAndUseSpawnBlock read order.
         // Re-derive the candidates and collision-owner shell from mapped vanilla source on update;
         // loading fewer chunks changes a cold-world home from pending to a false denial.

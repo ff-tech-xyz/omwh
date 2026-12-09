@@ -599,6 +599,8 @@ public final class SpawnDestination {
         // Minecraft 26.3 coupling: getPortalDestination mutates/regenerates the obsidian platform
         // and supplies transition flags, orientation, sound, and portal ticket. Keep this one vanilla
         // call as the authority; do not recreate or "sanitize" its TeleportTransition locally.
+        // 26.4 change: vanilla no longer builds the platform for spectators, so a spectator's
+        // End arrival is checked against whatever blocks are already there.
         Entity root = player.getRootVehicle();
         DestinationSafety.RootGeometry geometry = DestinationSafety.rootGeometry(root);
         TeleportTransition transition = ((Portal) Blocks.END_PORTAL).getPortalDestination(

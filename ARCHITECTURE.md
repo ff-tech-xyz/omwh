@@ -54,7 +54,7 @@ Tests exercise dependency-free policy seams and the production scheduler. A poli
 
 ## Contributor notes
 
-Minecraft's saved-respawn and End-arrival algorithms are version-coupled boundaries (written against 26.3). Recheck the mapped vanilla reads, order, and side effects on a Minecraft update. Work and chunk constants sit beside the production loops they bound, and traversal/state-machine comments record invariants that are not obvious from local syntax.
+Minecraft's saved-respawn and End-arrival algorithms are version-coupled boundaries (written against 26.3 and rechecked on 26.4, where only spectators stopped getting the End platform). Recheck the mapped vanilla reads, order, and side effects on a Minecraft update. Work and chunk constants sit beside the production loops they bound, and traversal/state-machine comments record invariants that are not obvious from local syntax.
 
 Before submitting a change, run:
 
