@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The same JAR now also runs on Minecraft 26.4, so it covers every version from 26.1 to 26.4.
+
 ## [1.3.0] - 2026-12-02
 
 OMWH 1.3.0 is one JAR that runs on Fabric and NeoForge, on every Minecraft version from 26.1 to 26.3.
