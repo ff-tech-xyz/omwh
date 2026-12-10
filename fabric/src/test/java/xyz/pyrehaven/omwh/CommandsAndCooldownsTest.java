@@ -72,6 +72,17 @@ public final class CommandsAndCooldownsTest {
                 "/home force accepts gamemasters");
         check(enabledDispatcher.getRoot().getChild("spawn").getChild("force").canUse(gamemaster),
                 "/spawn force accepts gamemasters");
+        // Minecraft 26.4 throws at server start for any requirement that is not a
+        // PermissionProviderCheck or brigadier's default, so every OMWH node must keep the default.
+        var defaultRequirement = com.mojang.brigadier.builder.LiteralArgumentBuilder
+                .<CommandSourceStack>literal("probe").build().getRequirement();
+        for (String path : List.of("home", "spawn", "home force", "spawn force")) {
+            com.mojang.brigadier.tree.CommandNode<CommandSourceStack> node = enabledDispatcher.getRoot();
+            for (String part : path.split(" ")) node = node.getChild(part);
+            check(node.getRequirement() == defaultRequirement,
+                    "/" + path + " keeps brigadier's default requirement");
+            check(node.canUse(ordinary), "/" + path + " is visible without a player entity");
+        }
 
         OmwhConfig disabled = new OmwhConfig();
         disabled.enableForceOverride = false;

@@ -67,6 +67,10 @@ OMWH 1.3.0 is one JAR that works on **Fabric and NeoForge**, on **Minecraft 26.1
 - **Fabric:** Fabric Loader 0.19.5 or newer and Fabric API for your Minecraft version
 - **NeoForge:** NeoForge for your Minecraft version (26.1.0.19-beta or newer)
 
+### Unreleased
+
+- The next release is the same single JAR for Minecraft 26.1 to 26.4 (adds 26.4).
+
 Download OMWH from [Modrinth](https://modrinth.com/mod/omwh).
 
 - **Single-player:** put the OMWH JAR (plus Fabric API on Fabric) in your client's `mods` folder.

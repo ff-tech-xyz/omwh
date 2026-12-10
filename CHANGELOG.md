@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.1] - Unreleased
+
+- The same JAR now also runs on Minecraft 26.4, so it covers every version from 26.1 to 26.4.
+- `/home` and `/spawn` are now visible to the server console and command blocks too. Running them there gives vanilla's "A player is required to run this command here" error. Before, they just didn't show up. This is needed because 26.4 no longer lets mods hide commands with their own checks.
+
 ## [1.3.0] - 2026-12-02
 
 OMWH 1.3.0 is one JAR that runs on Fabric and NeoForge, on every Minecraft version from 26.1 to 26.3.
